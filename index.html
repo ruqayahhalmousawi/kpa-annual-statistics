@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPA Annual Statistics · 2019 to 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{
+  --navy-950:#03080F; --navy-900:#040D1A; --navy-850:#071426; --navy-800:#0A1628;
+  --navy-700:#0D1E35; --navy-600:#102A4C; --navy-500:#163659;
+  --blue-700:#1565C0; --blue-500:#1E88E5; --blue-400:#42A5F5; --blue-300:#64B5F6;
+  --cyan-500:#00BCD4; --cyan-400:#26C6DA; --cyan-300:#4DD0E1;
+  --foam:#E8F1F8; --white:#FFFFFF; --slate:#8AA4C0; --slate-2:#5A748E;
+  --c-shuwaikh:#64B5F6; --c-shuaiba:#26C6DA; --c-doha:#1565C0;
+  --cargo-general:#42A5F5; --cargo-bulk:#1565C0; --cargo-container:#26C6DA; --cargo-livestock:#80DEEA;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy-900); color:var(--foam);
+  font-family:'Barlow',sans-serif; line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+h1,h2,h3,.disp{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.02em;line-height:1.05}
+.num{font-family:'Oswald',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100vh;min-height:620px;width:100%;overflow:hidden}
+#harbor{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-veil{position:absolute;inset:0;background:
+  radial-gradient(120% 80% at 50% 8%, rgba(4,13,26,0) 35%, rgba(4,13,26,.45) 100%),
+  linear-gradient(180deg, rgba(4,13,26,.35) 0%, rgba(4,13,26,0) 22%, rgba(4,13,26,0) 60%, rgba(4,13,26,.85) 100%);
+  pointer-events:none}
+.hero-content{position:absolute;left:0;right:0;bottom:0;padding:0 7vw 8vh;z-index:3}
+.eyebrow{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.42em;
+  font-size:clamp(.62rem,1.3vw,.82rem);color:var(--cyan-300);font-weight:500;margin-bottom:.9rem}
+.hero h1{font-size:clamp(2.7rem,9vw,7rem);font-weight:700;color:var(--white);
+  text-shadow:0 4px 40px rgba(0,0,0,.6);letter-spacing:.005em}
+.hero h1 .thin{font-weight:300;color:var(--cyan-300)}
+.hero-sub{font-size:clamp(.95rem,2vw,1.25rem);color:var(--slate);max-width:46ch;margin-top:1rem;font-weight:400}
+.hero-sub b{color:var(--foam);font-weight:600}
+
+.ticker{display:flex;flex-wrap:wrap;gap:0;margin-top:2.4rem;
+  border-top:1px solid rgba(77,208,225,.22);max-width:760px}
+.tick{flex:1 1 130px;padding:1.1rem 1.2rem 0 0;min-width:120px}
+.tick .tn{font-size:clamp(1.5rem,4vw,2.3rem);font-weight:600;color:var(--white)}
+.tick .tn .unit{font-size:.5em;color:var(--cyan-300);font-weight:400;margin-left:.25em}
+.tick .tl{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.16em;
+  font-size:.66rem;color:var(--slate-2);margin-top:.15rem}
+
+.sound-btn{position:absolute;top:max(5vh,22px);right:max(7vw,22px);z-index:5;
+  display:inline-flex;align-items:center;gap:.6rem;cursor:pointer;
+  background:rgba(7,20,38,.6);backdrop-filter:blur(8px);
+  border:1px solid rgba(77,208,225,.3);border-radius:100px;
+  padding:.55rem 1rem .55rem .85rem;color:var(--foam);
+  font-family:'Oswald',sans-serif;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
+  transition:border-color .25s,background .25s}
+.sound-btn:hover{border-color:var(--cyan-400);background:rgba(10,22,40,.85)}
+.sound-btn:focus-visible{outline:2px solid var(--cyan-400);outline-offset:3px}
+.eqbars{display:flex;align-items:flex-end;gap:2px;height:14px;width:16px}
+.eqbars span{flex:1;background:var(--cyan-400);height:30%;border-radius:1px;transition:height .2s}
+.sound-btn.on .eqbars span{animation:eq 900ms ease-in-out infinite}
+.sound-btn.on .eqbars span:nth-child(2){animation-delay:150ms}
+.sound-btn.on .eqbars span:nth-child(3){animation-delay:320ms}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+
+.scroll-cue{position:absolute;left:50%;bottom:2.4vh;transform:translateX(-50%);z-index:4;
+  font-family:'Oswald',sans-serif;letter-spacing:.24em;text-transform:uppercase;font-size:.62rem;
+  color:var(--slate);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:.85}
+.scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--cyan-400),transparent);
+  animation:cuepulse 2s ease-in-out infinite}
+@keyframes cuepulse{0%,100%{opacity:.3;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ---------- SECTION SHELL ---------- */
+.section{padding:clamp(4rem,10vw,8rem) 7vw;position:relative}
+.section-head{max-width:1180px;margin:0 auto 3rem}
+.s-eyebrow{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.34em;
+  font-size:.72rem;color:var(--cyan-400);font-weight:500;display:flex;align-items:center;gap:.8rem}
+.s-eyebrow::before{content:"";width:34px;height:2px;background:var(--cyan-400)}
+.section-head h2{font-size:clamp(1.9rem,5vw,3.2rem);color:var(--white);margin-top:1rem;font-weight:600}
+.section-head p{color:var(--slate);max-width:62ch;margin-top:1rem;font-size:1.05rem}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* ---------- OVERVIEW ---------- */
+.overview{background:
+  linear-gradient(180deg,var(--navy-900),var(--navy-850) 40%,var(--navy-900));
+  border-top:1px solid rgba(77,208,225,.12)}
+.big-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:rgba(77,208,225,.15);border:1px solid rgba(77,208,225,.15);border-radius:14px;overflow:hidden;margin-bottom:3.2rem}
+.bc{background:var(--navy-800);padding:2rem 1.8rem;position:relative}
+.bc .bc-ic{width:28px;height:28px;color:var(--cyan-400);display:inline-flex;opacity:.95}
+.bc .bc-ic svg{width:100%;height:100%}
+.bc .bc-n{font-size:clamp(2.1rem,5.5vw,3.4rem);font-weight:600;color:var(--white);margin-top:.5rem;line-height:1}
+.bc .bc-n .unit{font-size:.4em;color:var(--cyan-300);font-weight:400;letter-spacing:.05em;margin-left:.3em}
+.bc .bc-l{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.16em;
+  font-size:.72rem;color:var(--slate-2);margin-top:.6rem}
+.bc .bc-d{font-size:.86rem;color:var(--slate);margin-top:.7rem;line-height:1.45}
+.bc .bc-d .up{color:var(--cyan-300);font-weight:600}
+.bc .bc-d .dn{color:#FF8A80;font-weight:600}
+
+.charts-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.chartcard{background:var(--navy-800);border:1px solid rgba(77,208,225,.13);border-radius:14px;
+  padding:1.5rem 1.4rem 1.2rem}
+.chartcard h3{font-size:1.02rem;color:var(--foam);font-weight:500;letter-spacing:.04em}
+.chartcard .ch-sub{font-size:.78rem;color:var(--slate-2);margin-top:.2rem;margin-bottom:1rem;
+  font-family:'Barlow',sans-serif;letter-spacing:0}
+.ch-canvas-wrap{position:relative;height:200px}
+
+.narrative{margin-top:3.2rem;display:grid;grid-template-columns:1.1fr 1fr;gap:2.6rem;align-items:start}
+.narrative .n-lead{font-family:'Oswald',sans-serif;font-weight:300;font-size:clamp(1.3rem,2.6vw,1.85rem);
+  color:var(--foam);line-height:1.35}
+.narrative .n-lead b{font-weight:600;color:var(--cyan-300)}
+.narrative .n-body p{color:var(--slate);font-size:1rem;margin-bottom:1rem}
+.narrative .n-body p:last-child{margin-bottom:0}
+
+/* ---------- YEAR EXPLORER ---------- */
+.explorer{background:var(--navy-900)}
+.yearbar-outer{position:sticky;top:0;z-index:40;background:rgba(4,13,26,.86);
+  backdrop-filter:blur(12px);border-bottom:1px solid rgba(77,208,225,.16);
+  margin:0 -7vw 0;padding:0 7vw}
+.yearbar{max-width:1180px;margin:0 auto;display:flex;gap:.4rem;overflow-x:auto;
+  padding:.85rem 0;scrollbar-width:none}
+.yearbar::-webkit-scrollbar{display:none}
+.ytab{flex:0 0 auto;font-family:'Oswald',sans-serif;font-weight:500;font-size:1rem;
+  letter-spacing:.06em;color:var(--slate);background:transparent;border:1px solid transparent;
+  border-radius:9px;padding:.5rem 1.05rem;cursor:pointer;transition:all .22s;white-space:nowrap}
+.ytab:hover{color:var(--foam);background:rgba(30,136,229,.12)}
+.ytab:focus-visible{outline:2px solid var(--cyan-400);outline-offset:2px}
+.ytab.active{color:var(--navy-900);background:var(--cyan-400);border-color:var(--cyan-400);font-weight:600}
+
+.year-panel{max-width:1180px;margin:2.8rem auto 0;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.yp-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem;
+  border-bottom:1px solid rgba(77,208,225,.16);padding-bottom:1.8rem;margin-bottom:2.2rem}
+.yp-year{font-size:clamp(4rem,16vw,9rem);font-weight:700;color:var(--white);line-height:.8;
+  background:linear-gradient(180deg,var(--white),var(--blue-300));-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent}
+.yp-insight{max-width:46ch;color:var(--slate);font-size:1.02rem}
+.yp-insight .tag{display:block;font-family:'Oswald',sans-serif;text-transform:uppercase;
+  letter-spacing:.2em;font-size:.7rem;color:var(--cyan-400);margin-bottom:.5rem}
+
+.yp-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:2.4rem}
+.kpi{background:var(--navy-800);border:1px solid rgba(77,208,225,.13);border-radius:13px;
+  padding:1.5rem 1.5rem;position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cyan-400)}
+.kpi .k-ic{width:27px;height:27px;color:var(--cyan-400);display:inline-flex}
+.kpi .k-ic svg{width:100%;height:100%}
+.ic{display:inline-flex;color:var(--cyan-400)}
+.ic svg{width:100%;height:100%}
+.tc-h .ic{width:20px;height:20px}
+.contact .ic{width:17px;height:17px;color:var(--slate);flex:0 0 auto}
+.contact a:hover .ic{color:var(--cyan-300)}
+.kpi .k-n{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:600;color:var(--white);margin-top:.45rem;line-height:1}
+.kpi .k-n .unit{font-size:.42em;color:var(--cyan-300);font-weight:400;margin-left:.25em}
+.kpi .k-l{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.15em;
+  font-size:.7rem;color:var(--slate-2);margin-top:.55rem}
+
+.yp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-bottom:2.2rem}
+.yp-grid .chartcard .ch-canvas-wrap{height:230px}
+
+/* cargo stack visual */
+.cargo-stack{display:flex;gap:3px;margin-top:1rem;height:16px;align-items:stretch}
+.cargo-stack .seg{height:100%;border-radius:2px;min-width:2px;transition:flex-grow .9s ease}
+.cargo-legend{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;margin-top:.95rem}
+.cargo-legend span{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--slate)}
+.cargo-legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+/* table */
+.tbl-card{background:var(--navy-800);border:1px solid rgba(77,208,225,.13);border-radius:14px;
+  overflow:hidden}
+.tbl-card .tc-h{padding:1.2rem 1.5rem;border-bottom:1px solid rgba(77,208,225,.12);
+  font-family:'Oswald',sans-serif;font-size:1rem;color:var(--foam);letter-spacing:.04em;font-weight:500;
+  display:flex;align-items:center;gap:.6rem}
+.tbl-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+thead th{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.1em;
+  font-size:.68rem;color:var(--cyan-300);font-weight:500;text-align:right;padding:.85rem 1.2rem;
+  background:var(--navy-700);position:sticky;top:0}
+thead th:first-child{text-align:left}
+tbody td{padding:.78rem 1.2rem;text-align:right;font-size:.92rem;color:var(--foam);
+  border-bottom:1px solid rgba(77,208,225,.07);font-variant-numeric:tabular-nums}
+tbody td:first-child{text-align:left;color:var(--slate);font-family:'Barlow',sans-serif}
+tbody tr:hover td{background:rgba(30,136,229,.07)}
+tbody tr.total-row td{font-weight:700;color:var(--white);background:rgba(0,188,212,.08);
+  border-top:1px solid rgba(77,208,225,.25)}
+tbody tr.total-row td:first-child{color:var(--cyan-300);font-family:'Oswald',sans-serif;letter-spacing:.05em}
+.muted-cell{color:var(--slate-2)!important}
+
+/* ---------- PORTS ---------- */
+.ports{background:linear-gradient(180deg,var(--navy-900),var(--navy-850));
+  border-top:1px solid rgba(77,208,225,.12)}
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.port-card{background:var(--navy-800);border:1px solid rgba(77,208,225,.13);border-radius:16px;
+  padding:2rem 1.8rem;position:relative;overflow:hidden}
+.port-card .pc-tag{position:absolute;top:1.5rem;right:1.5rem;width:12px;height:12px;border-radius:50%}
+.port-card h3{font-size:1.55rem;color:var(--white);font-weight:600}
+.port-card .pc-sub{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.16em;
+  font-size:.66rem;color:var(--cyan-300);margin-top:.3rem;margin-bottom:1.1rem}
+.port-card .pc-desc{font-size:.92rem;color:var(--slate);margin-bottom:1.4rem;line-height:1.55}
+.port-card .pc-facts{display:flex;flex-direction:column;gap:.55rem;border-top:1px solid rgba(77,208,225,.12);padding-top:1.1rem}
+.pc-fact{display:flex;justify-content:space-between;font-size:.85rem}
+.pc-fact .f-l{color:var(--slate-2)}
+.pc-fact .f-v{color:var(--foam);font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.02em}
+
+/* ---------- FOOTER ---------- */
+.foot{background:var(--navy-950);border-top:1px solid rgba(77,208,225,.14);
+  padding:clamp(3rem,7vw,5rem) 7vw 3rem}
+.foot-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem}
+.foot h4{font-family:'Oswald',sans-serif;font-size:1.4rem;color:var(--white);font-weight:600;letter-spacing:.03em}
+.foot .f-tag{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.2em;
+  font-size:.7rem;color:var(--cyan-400);margin-bottom:.6rem}
+.foot p{color:var(--slate);font-size:.92rem;margin-top:.5rem}
+.foot .contact{display:flex;flex-direction:column;gap:.5rem;margin-top:.4rem}
+.foot .contact a,.foot .contact span{color:var(--slate);font-size:.9rem;text-decoration:none;
+  display:flex;align-items:center;gap:.6rem}
+.foot .contact a:hover{color:var(--cyan-300)}
+.prep{text-align:left}
+.prep .who{color:var(--foam);font-weight:600;font-size:.98rem;margin-top:.7rem}
+.prep .role{color:var(--slate-2);font-size:.84rem}
+.foot-base{max-width:1180px;margin:2.6rem auto 0;padding-top:1.6rem;
+  border-top:1px solid rgba(77,208,225,.1);display:flex;flex-wrap:wrap;justify-content:space-between;
+  gap:1rem;color:var(--slate-2);font-size:.78rem;font-family:'Oswald',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 3D CARGO SCENE ---------- */
+.cargo3d{background:linear-gradient(180deg,var(--navy-900),var(--navy-950) 55%,var(--navy-900));
+  border-top:1px solid rgba(77,208,225,.12);overflow:hidden}
+.stage-wrap{position:relative;max-width:1180px;margin:0 auto;
+  border:1px solid rgba(77,208,225,.14);border-radius:18px;overflow:hidden;
+  background:radial-gradient(120% 100% at 50% 0%, #0B2138 0%, #061320 55%, #03080F 100%)}
+#stage3d{display:block;width:100%;height:560px;cursor:grab;touch-action:pan-y}
+#stage3d:active{cursor:grabbing}
+.stage-hint{position:absolute;top:1.1rem;left:50%;transform:translateX(-50%);z-index:4;
+  font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.2em;font-size:.7rem;
+  color:var(--cyan-300);background:rgba(6,19,32,.6);backdrop-filter:blur(6px);
+  border:1px solid rgba(77,208,225,.22);border-radius:100px;padding:.5rem 1.1rem;
+  display:flex;align-items:center;gap:.5rem;transition:opacity .5s}
+.stage-hint.gone{opacity:0;pointer-events:none}
+.stage-hint .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan-400);
+  animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+
+.reveal-card{position:absolute;right:1.4rem;bottom:1.4rem;z-index:5;width:min(360px,calc(100% - 2.8rem));
+  background:rgba(8,20,38,.9);backdrop-filter:blur(14px);
+  border:1px solid rgba(77,208,225,.28);border-radius:16px;padding:1.6rem 1.6rem 1.5rem;
+  opacity:0;transform:translateY(24px) scale(.97);pointer-events:none;
+  transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.25,1);
+  box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.reveal-card.show{opacity:1;transform:none;pointer-events:auto}
+.reveal-card .rc-tag{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.22em;
+  font-size:.66rem;color:var(--cyan-400);display:flex;align-items:center;gap:.55rem;margin-bottom:.5rem}
+.reveal-card .rc-tag .ic{width:18px;height:18px}
+.reveal-card h3{font-family:'Oswald',sans-serif;font-size:1.25rem;color:var(--white);font-weight:600;letter-spacing:.02em}
+.reveal-card .rc-big{font-family:'Oswald',sans-serif;font-size:2.6rem;font-weight:600;color:var(--white);
+  line-height:1;margin:.7rem 0 .2rem;font-variant-numeric:tabular-nums}
+.reveal-card .rc-big .unit{font-size:.34em;color:var(--cyan-300);font-weight:400;margin-left:.3em;letter-spacing:.05em}
+.reveal-card .rc-sub{font-size:.86rem;color:var(--slate);margin-bottom:1rem}
+.rc-row{display:flex;flex-direction:column;gap:.7rem;margin-top:.4rem}
+.rc-bar{display:flex;flex-direction:column;gap:.3rem}
+.rc-bar .rb-top{display:flex;justify-content:space-between;font-size:.8rem}
+.rc-bar .rb-top .rb-l{color:var(--slate)}
+.rc-bar .rb-top .rb-v{color:var(--foam);font-family:'Oswald',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.rc-bar .rb-track{height:7px;background:rgba(77,208,225,.1);border-radius:6px;overflow:hidden}
+.rc-bar .rb-fill{height:100%;border-radius:6px;width:0;transition:width 1s cubic-bezier(.2,.8,.25,1)}
+.rc-close{position:absolute;top:.9rem;right:.9rem;width:28px;height:28px;border-radius:50%;
+  border:1px solid rgba(77,208,225,.3);background:transparent;color:var(--slate);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;line-height:1;transition:all .2s}
+.rc-close:hover{color:var(--white);border-color:var(--cyan-400);background:rgba(38,198,218,.12)}
+.rc-close:focus-visible{outline:2px solid var(--cyan-400);outline-offset:2px}
+.stage-fallback{padding:3rem 2rem;text-align:center;color:var(--slate)}
+@media(max-width:720px){
+  #stage3d{height:420px}
+  .reveal-card{position:static;width:auto;margin:1rem;opacity:1;transform:none;
+    transition:none;display:none}
+  .reveal-card.show{display:block}
+}
+
+
+@media(max-width:900px){
+  .charts-3,.yp-grid{grid-template-columns:1fr}
+  .big-counts,.yp-kpis{grid-template-columns:1fr}
+  .narrative,.foot-in,.port-grid{grid-template-columns:1fr}
+  .port-grid{gap:1.1rem}
+  .yp-top{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:560px){
+  .hero-content{padding:0 6vw 7vh}
+  .tick{flex-basis:46%}
+  .section{padding:3.4rem 6vw}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== HERO ========== -->
+<header class="hero">
+  <canvas id="harbor"></canvas>
+  <div class="hero-veil"></div>
+
+  <button class="sound-btn" id="soundBtn" aria-pressed="false" aria-label="Toggle harbor ambience">
+    <span class="eqbars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span id="soundLabel">Harbor sound</span>
+  </button>
+
+  <div class="hero-content">
+    <div class="eyebrow">Kuwait Ports Authority</div>
+    <h1>KPA Annual <span class="thin">Statistics</span></h1>
+    <p class="hero-sub">Seven years of vessels, cargo and containers across <b>Shuwaikh</b>, <b>Shuaiba</b> and <b>Doha</b>. The story from <b>2019 to 2025</b>.</p>
+
+    <div class="ticker" id="ticker"><!-- filled by JS --></div>
+  </div>
+
+  <div class="scroll-cue"><span>Scroll to explore</span><span class="line"></span></div>
+</header>
+
+<!-- ========== SEVEN-YEAR OVERVIEW ========== -->
+<section class="section overview" id="overview">
+  <div class="section-head reveal">
+    <div class="s-eyebrow">Seven Years in Motion</div>
+    <h2>From the 2019 peak, through the pandemic, back to growth</h2>
+    <p>Three measures tell the whole arc of Kuwait's ports. Vessels arriving, total cargo handled in metric tons, and container throughput in TEUs. Watch how each one fell and recovered between 2019 and 2025.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="big-counts reveal" id="bigCounts"><!-- filled by JS --></div>
+
+    <div class="charts-3 reveal">
+      <div class="chartcard">
+        <h3>Vessels Arrived</h3>
+        <div class="ch-sub">Total arrivals across all three ports</div>
+        <div class="ch-canvas-wrap"><canvas id="cVessels"></canvas></div>
+      </div>
+      <div class="chartcard">
+        <h3>Cargo Handled</h3>
+        <div class="ch-sub">Total imports and exports, million metric tons</div>
+        <div class="ch-canvas-wrap"><canvas id="cCargo"></canvas></div>
+      </div>
+      <div class="chartcard">
+        <h3>Containers</h3>
+        <div class="ch-sub">Total throughput, TEUs</div>
+        <div class="ch-canvas-wrap"><canvas id="cTeu"></canvas></div>
+      </div>
+    </div>
+
+    <div class="narrative reveal">
+      <div class="n-lead">A <b>43 percent</b> drop in coastal traffic in 2020, then six years climbing back within reach of the <b>2019</b> high.</div>
+      <div class="n-body">
+        <p>2019 set the benchmark: 7,963 vessels and 46.5 million tons, lifted by Doha's busy coastal trade. The pandemic cut deep in 2020, nearly halving arrivals as Doha fell from 3,135 to 522, though container terminals held above one million TEU.</p>
+        <p>2021 marked the trough. From 2022 onward the recovery is steady and broad: vessels back above 5,000, cargo crossing 39, then 42, then 44 million tons by 2025. Containers settled into a stable band near 900,000 TEU as the cargo mix shifted toward bulk and general freight.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3D INTERACTIVE CARGO ========== -->
+<section class="section cargo3d" id="cargo3d">
+  <div class="section-head reveal">
+    <div class="s-eyebrow">Open the Cargo</div>
+    <h2>Step onto the dock and open it yourself</h2>
+    <p>Two pieces of cargo sit under the gantry lights. Open the shipping container to see the 2025 container story, or lift the crate to reveal the year's total tonnage. Drag to look around, and turn on harbor sound for the full effect.</p>
+  </div>
+  <div class="wrap reveal">
+    <div class="stage-wrap" id="stageWrap">
+      <canvas id="stage3d"></canvas>
+      <div class="stage-hint" id="stageHint"><span class="dot"></span>Click the container doors or the crate lid</div>
+      <div class="reveal-card" id="revealCard" role="dialog" aria-label="Cargo statistics">
+        <button class="rc-close" id="revealClose" aria-label="Close and shut the cargo">&#215;</button>
+        <div id="revealBody"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== YEAR EXPLORER ========== -->
+<section class="section explorer" id="explorer">
+  <div class="section-head reveal">
+    <div class="s-eyebrow">Explore by Year</div>
+    <h2>Every year, in full</h2>
+    <p>Pick a year to see its headline figures, the split across the three ports, the cargo mix, container terminal share, and the complete data table.</p>
+  </div>
+
+  <div class="yearbar-outer">
+    <div class="yearbar" id="yearbar" role="tablist" aria-label="Select a year"><!-- tabs by JS --></div>
+  </div>
+
+  <div class="year-panel" id="yearPanel"><!-- filled by JS --></div>
+</section>
+
+<!-- ========== PORTS ========== -->
+<section class="section ports" id="ports">
+  <div class="section-head reveal">
+    <div class="s-eyebrow">The Three Ports</div>
+    <h2>One authority, three very different harbors</h2>
+    <p>Shuwaikh is the historic commercial gateway, Shuaiba the industrial heavyweight for bulk and petroleum, and Doha the small coastal port for dhows and barges.</p>
+  </div>
+  <div class="wrap">
+    <div class="port-grid reveal" id="portGrid"><!-- filled by JS --></div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <div class="f-tag">Kuwait Ports Authority</div>
+      <h4>Connecting Kuwait to the world by sea</h4>
+      <p>Annual statistical figures for the operational activities across Shuwaikh, Shuaiba and Doha ports, 2019 to 2025. Verified from the published annual reports.</p>
+      <div class="contact">
+        <a href="https://www.kpa.gov.kw" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg></span>www.kpa.gov.kw</a>
+        <span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"/></svg></span>+965 2481 9714</span>
+        <span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 0 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Jamal Abdul Nasser St, Ports Complex</span>
+        <span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H8l-4 3.5Z"/></svg></span>@kuwaitports</span>
+      </div>
+    </div>
+    <div class="prep">
+      <div class="f-tag">Prepared and presented by</div>
+      <div class="who">Eng. Essa Al Mulla</div>
+      <div class="role">Manager, Planning and Projects Management</div>
+      <div class="who">Eng. Ruqayah Ebrahim</div>
+      <div class="role">Projects Supervisor, Planning and Projects Management</div>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span>Kuwait Ports Authority</span>
+    <span>Annual Statistics · 2019 to 2025</span>
+    <span>Verified Data</span>
+  </div>
+</footer>
+
+<script>
+/* =================== DATA =================== */
+const DATA = {"2019":{"vessels":{"shuwaikh":1737,"shuaiba":3091,"doha":3135,"total":7963},"imports_tons":{"shuwaikh":6947532,"shuaiba":35748920,"doha":327086,"total":43023538},"exports_tons":{"shuwaikh":1062673,"shuaiba":2402132,"doha":22120,"total":3486925},"total_trade_tons":{"shuwaikh":8010206,"shuaiba":38151052,"doha":349206,"total":46510464},"teu_imports":{"shuwaikh":271539,"shuaiba":201340,"total":472879},"teu_exports":{"shuwaikh":281097,"shuaiba":215447,"total":496544},"teu_total":{"shuwaikh":552636,"shuaiba":416787,"total":969423},"cargo_detail":{"general_cargo_imports":3558947,"bulk_cargo_imports":33287718,"livestock_imports":54433,"container_cargo_imports":6122439,"general_cargo_exports":71579,"bulk_cargo_exports":1304405,"container_cargo_exports":2110806}},"2020":{"vessels":{"shuwaikh":1361,"shuaiba":2455,"doha":522,"total":4338},"imports_tons":{"shuwaikh":7825286,"shuaiba":25017857,"doha":52844,"total":32895987},"exports_tons":{"shuwaikh":1375388,"shuaiba":3237198,"doha":3334,"total":4615920},"total_trade_tons":{"shuwaikh":9200673,"shuaiba":28255054,"doha":56179,"total":37511906},"teu_imports":{"shuwaikh":322558,"shuaiba":185601,"total":508159},"teu_exports":{"shuwaikh":301562,"shuaiba":192941,"total":494503},"teu_total":{"shuwaikh":624120,"shuaiba":378542,"total":1002662},"cargo_detail":{"general_cargo_imports":1624673,"bulk_cargo_imports":23500163,"livestock_imports":18886,"container_cargo_imports":7752264,"general_cargo_exports":237254,"bulk_cargo_exports":1510913,"container_cargo_exports":2867538}},"2021":{"vessels":{"shuwaikh":1510,"shuaiba":2331,"doha":405,"total":4246},"imports_tons":{"shuwaikh":6902048,"shuaiba":25880062,"doha":32226,"total":32814336},"exports_tons":{"shuwaikh":1322636,"shuaiba":2380029,"doha":1302,"total":3703967},"total_trade_tons":{"shuwaikh":8224685,"shuaiba":28260091,"doha":33528,"total":36518304},"teu_imports":{"shuwaikh":313410,"shuaiba":135748,"total":449158},"teu_exports":{"shuwaikh":303317,"shuaiba":147683,"total":451000},"teu_total":{"shuwaikh":616727,"shuaiba":283431,"total":900158},"cargo_detail":{"general_cargo_imports":1441007,"bulk_cargo_imports":25627087,"livestock_imports":26415,"container_cargo_imports":5719827,"general_cargo_exports":98318,"bulk_cargo_exports":1452661,"container_cargo_exports":2152988}},"2022":{"vessels":{"shuwaikh":1500,"shuaiba":2700,"doha":896,"total":5096},"imports_tons":{"shuwaikh":7017402,"shuaiba":27860039,"doha":null,"total":34877442},"exports_tons":{"shuwaikh":1545035,"shuaiba":2558229,"doha":null,"total":4063880},"total_trade_tons":{"shuwaikh":8562437,"shuaiba":30418268,"doha":54746,"total":39035452},"teu_imports":{"shuwaikh":302882,"shuaiba":142120,"total":445002},"teu_exports":{"shuwaikh":295399,"shuaiba":154700,"total":450099},"teu_total":{"shuwaikh":598281,"shuaiba":296820,"total":895101},"cargo_detail":{"general_cargo_imports":7878789,"bulk_cargo_imports":21555694,"livestock_imports":21708,"container_cargo_imports":5421251,"general_cargo_exports":160425,"bulk_cargo_exports":1534852,"container_cargo_exports":2368603},"doha_note":"Doha reported separately: 896 vessels, 54,746 tons total trade. Import/export split not provided."},"2023":{"vessels":{"shuwaikh":1399,"shuaiba":2885,"doha":892,"total":5176},"imports_tons":{"shuwaikh":7860226,"shuaiba":29935470,"doha":null,"total":37795697},"exports_tons":{"shuwaikh":1315659,"shuaiba":2927074,"doha":null,"total":4242733},"total_trade_tons":{"shuwaikh":9175886,"shuaiba":32862544,"doha":111963,"total":42150392},"teu_imports":{"shuwaikh":314481,"shuaiba":136013,"total":450494},"teu_exports":{"shuwaikh":302392,"shuaiba":146876,"total":449268},"teu_total":{"shuwaikh":616873,"shuaiba":282889,"total":899762},"cargo_detail":{"general_cargo_imports":6684100,"bulk_cargo_imports":25275723,"livestock_imports":17100,"container_cargo_imports":5729769,"general_cargo_exports":127770,"bulk_cargo_exports":1883467,"container_cargo_exports":2231496},"shares_published":{"vessels":{"shuaiba":55.7,"shuwaikh":27.0,"doha":17.2},"trade":{"shuaiba":78.0,"shuwaikh":21.8,"doha":0.3},"teu":{"shuwaikh":68.7,"shuaiba":31.3}},"doha_note":"Doha reported separately: 892 vessels, 111,963.13 tons total trade."},"2024":{"vessels":{"shuwaikh":1419,"shuaiba":2908,"doha":878,"total":5205},"imports_tons":{"shuwaikh":9814760,"shuaiba":28250114,"doha":null,"total":38064874},"exports_tons":{"shuwaikh":1184331,"shuaiba":2903426,"doha":null,"total":4087757},"total_trade_tons":{"shuwaikh":10999091,"shuaiba":31153540,"doha":147094,"total":42299725},"teu_imports":{"shuwaikh":316228,"shuaiba":134337,"total":450565},"teu_exports":{"shuwaikh":296865,"shuaiba":148533,"total":445398},"teu_total":{"shuwaikh":613093,"shuaiba":282870,"total":895963},"cargo_detail":{"general_cargo_imports":5640606,"bulk_cargo_imports":24332353,"livestock_imports":9118,"container_cargo_imports":8082797,"general_cargo_exports":56394,"bulk_cargo_exports":1837590,"container_cargo_exports":2193773},"doha_note":"Doha reported separately: 878 vessels, 147,094 tons total trade.","data_note":"Source printed Total Exports as 14,744,757 (typo). Corrected to 4,087,757 to match the published Imports+Exports total of 42,152,631."},"2025":{"vessels":{"shuwaikh":1510,"shuaiba":3009,"doha":711,"total":5230},"imports_tons":{"shuwaikh":10154827,"shuaiba":30549603,"doha":null,"total":40704430},"exports_tons":{"shuwaikh":1018009,"shuaiba":2649870,"doha":null,"total":3667879},"total_trade_tons":{"shuwaikh":11172836,"shuaiba":33199473,"doha":126406,"total":44498715},"teu_imports":{"shuwaikh":null,"shuaiba":null,"total":null},"teu_exports":{"shuwaikh":null,"shuaiba":null,"total":null},"teu_total":{"shuwaikh":572550,"shuaiba":333866,"total":906416},"cargo_detail":{"livestock_imports":null,"note":"2025 report used Discharged/Loaded/Handled structure rather than General/Bulk/Container split."},"shares_published":{"vessels":{"shuwaikh":28.9,"shuaiba":57.5,"doha":13.6},"teu":{"shuwaikh":63.17,"shuaiba":36.83}},"extra":{"doha_livestock_head":834216,"doha_forage_tons":74431,"vehicles_exported_units":1350}}};
+const YEARS = Object.keys(DATA);
+
+/* port profile facts */
+const PORTS = [
+  {key:'shuwaikh', name:'Shuwaikh Port', sub:'Main commercial gateway · est. 1960', color:'var(--c-shuwaikh)',
+   desc:'The oldest and primary commercial port in the country, handling the widest mix of general and container cargo.',
+   facts:[['Total area','4.4M m²'],['Berths','21'],['Berth length','4,055 m'],['Channel depth','8.5 m']]},
+  {key:'shuaiba', name:'Shuaiba Port', sub:'Industrial heavyweight · est. 1986', color:'var(--c-shuaiba)',
+   desc:'Located 45 km south of Kuwait City. Built for bulk cargo, general cargo and petroleum products.',
+   facts:[['Total area','2.2M m²'],['Berths','20'],['Berth length','4,068 m'],['Max depth','16 m']]},
+  {key:'doha', name:'Doha Port', sub:'Coastal port for dhows', color:'var(--c-doha)',
+   desc:'A small coastal harbor west of Kuwait City used to berth dhows, barges and coastal vessels.',
+   facts:[['Total area','388,782 m²'],['Piers','9'],['Pier length','2,600 m'],['Depth','4.3 m']]}
+];
+
+/* per-year insight copy */
+const INSIGHT = {
+  '2019':{tag:'Pre-pandemic peak', text:'The benchmark year. The highest cargo on record at 46.5 million tons and 7,963 vessels, lifted by Doha\u2019s 3,135 coastal arrivals.'},
+  '2020':{tag:'Pandemic impact', text:'Vessels nearly halved to 4,338 as Doha fell from 3,135 to 522. Container terminals still held above one million TEU.'},
+  '2021':{tag:'The trough', text:'Trade bottomed near 36.5 million tons and containers eased to 900,000 TEU as Shuaiba box volume slipped.'},
+  '2022':{tag:'Recovery begins', text:'Vessels climbed back above 5,000 and cargo crossed 39 million tons, with Doha rebounding hard to 896 arrivals.'},
+  '2023':{tag:'Steady climb', text:'Trade reached 42.2 million tons, the strongest since 2019, with Shuaiba handling 78 percent of all tonnage.'},
+  '2024':{tag:'Holding the gain', text:'Cargo edged up to 42.3 million tons as Shuwaikh container imports grew to the highest box flow in the period.'},
+  '2025':{tag:'Closing on the peak', text:'Cargo reached 44.5 million tons across 5,230 vessels, the highest totals since the 2019 high.'}
+};
+
+/* =================== FORMATTERS =================== */
+const fmt = n => (n==null? 'n/a' : Math.round(n).toLocaleString('en-US'));
+const fmtM = n => (n==null? 'n/a' : (n/1e6).toFixed(1));
+const fmtKteu = n => (n==null? 'n/a' : Math.round(n/1000)+'K');
+
+/* =================== ICONS (inline SVG, no emojis) =================== */
+const ICONS={
+  ship:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.5h18l-1.7 4.2a1 1 0 0 1-.93.63H5.63a1 1 0 0 1-.93-.63L3 15.5Z"/><path d="M5.6 15.5V9.6h9.4l3 5.9"/><path d="M8.3 9.6V6.2h3.7"/><path d="M12 6.2V3.3"/></svg>',
+  scale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2v17.6"/><path d="M7 7.2h10"/><path d="M7 7.2 4 13.4a3 3 0 0 0 6 0Z"/><path d="M17 7.2l-3 6.2a3 3 0 0 0 6 0Z"/><path d="M8.5 20.8h7"/></svg>',
+  container:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10.5" rx="1"/><path d="M7.2 7v10.5M11 7v10.5M14.8 7v10.5"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17"/><rect x="5.5" y="11" width="3.2" height="6.5" rx=".5"/><rect x="10.4" y="6.5" width="3.2" height="11" rx=".5"/><rect x="15.3" y="13.5" width="3.2" height="4" rx=".5"/></svg>'
+};
+const icon=n=>ICONS[n]||'';
+
+/* =================== HERO TICKER =================== */
+(function(){
+  const last = DATA['2025'];
+  const items = [
+    {n:last.vessels.total, u:'', l:'Vessels · 2025'},
+    {n:last.total_trade_tons.total, u:'tons', l:'Cargo · 2025', m:true},
+    {n:last.teu_total.total, u:'TEU', l:'Containers · 2025'},
+    {n:7, u:'years', l:'2019 to 2025', raw:true},
+  ];
+  const t = document.getElementById('ticker');
+  items.forEach(it=>{
+    const d=document.createElement('div'); d.className='tick';
+    d.innerHTML = `<div class="tn num" data-count="${it.n}" data-m="${it.m?1:0}" data-suffix="${it.m?'M':''}">0<span class="unit">${it.u}</span></div><div class="tl">${it.l}</div>`;
+    t.appendChild(d);
+  });
+})();
+
+/* =================== COUNT-UP =================== */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el){
+  const target = parseFloat(el.dataset.count);
+  const isM = el.dataset.m === '1';
+  const suffix = el.dataset.suffix || '';
+  const unitSpan = el.querySelector('.unit');
+  const unitHTML = unitSpan ? unitSpan.outerHTML : '';
+  if(reduceMotion || !target){
+    el.firstChild.textContent = isM ? (target/1e6).toFixed(1)+suffix : fmt(target);
+    return;
+  }
+  const dur=1500, t0=performance.now();
+  function step(now){
+    const p=Math.min((now-t0)/dur,1);
+    const e=1-Math.pow(1-p,3);
+    const v=target*e;
+    el.firstChild.textContent = isM ? (v/1e6).toFixed(1)+suffix : Math.round(v).toLocaleString('en-US');
+    if(p<1) requestAnimationFrame(step);
+    else el.firstChild.textContent = isM ? (target/1e6).toFixed(1)+suffix : fmt(target);
+  }
+  requestAnimationFrame(step);
+}
+
+/* =================== BIG COUNTS (overview) =================== */
+(function(){
+  const a=DATA['2019'], z=DATA['2025'];
+  const pct=(x,y)=>Math.round(((y-x)/x)*100);
+  const cards=[
+    {ic:'ship',n:z.vessels.total,u:'',l:'Vessels in 2025',
+     d:`<span class="dn">\u25BC ${Math.abs(pct(a.vessels.total,z.vessels.total))}%</span> vs 2019, the recovery continues`},
+    {ic:'scale',n:z.total_trade_tons.total,m:true,u:'tons',l:'Cargo handled in 2025',
+     d:`<span class="dn">\u25BC ${Math.abs(pct(a.total_trade_tons.total,z.total_trade_tons.total))}%</span> vs 2019, the highest since the peak`},
+    {ic:'container',n:z.teu_total.total,u:'TEU',l:'Containers in 2025',
+     d:`<span class="dn">\u25BC ${Math.abs(pct(a.teu_total.total,z.teu_total.total))}%</span> vs 2019, holding a stable band`},
+  ];
+  const wrap=document.getElementById('bigCounts');
+  cards.forEach(c=>{
+    const d=document.createElement('div');d.className='bc';
+    d.innerHTML=`<div class="bc-ic">${icon(c.ic)}</div>
+      <div class="bc-n num" data-count="${c.n}" data-m="${c.m?1:0}" data-suffix="${c.m?'M':''}">0<span class="unit">${c.u}</span></div>
+      <div class="bc-l">${c.l}</div><div class="bc-d">${c.d}</div>`;
+    wrap.appendChild(d);
+  });
+})();
+
+/* =================== CHART.JS DEFAULTS =================== */
+Chart.defaults.font.family="'Barlow', sans-serif";
+Chart.defaults.color="#8AA4C0";
+const GRID="rgba(77,208,225,0.08)";
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+function lineChart(id,values,opts){
+  opts=opts||{};
+  const ctx=document.getElementById(id);
+  const grad=ctx.getContext('2d').createLinearGradient(0,0,0,200);
+  grad.addColorStop(0,opts.fill||'rgba(38,198,218,0.28)');
+  grad.addColorStop(1,'rgba(38,198,218,0)');
+  return new Chart(ctx,{
+    type:'line',
+    data:{labels:YEARS,datasets:[{
+      data:values,borderColor:opts.color||'#26C6DA',backgroundColor:grad,
+      borderWidth:2.5,fill:true,tension:.4,
+      pointRadius:4,pointBackgroundColor:'#040D1A',pointBorderColor:opts.color||'#26C6DA',pointBorderWidth:2,
+      pointHoverRadius:6,pointHoverBackgroundColor:opts.color||'#26C6DA'
+    }]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      animation:reduceMotion?false:{duration:1400,easing:'easeOutQuart'},
+      plugins:{legend:{display:false},tooltip:{
+        backgroundColor:'#0A1628',borderColor:'rgba(77,208,225,.3)',borderWidth:1,
+        titleColor:'#fff',bodyColor:'#cfe3f3',padding:10,displayColors:false,
+        callbacks:{label:c=>' '+(opts.tip?opts.tip(c.parsed.y):fmt(c.parsed.y))}
+      }},
+      scales:{
+        x:{grid:{display:false},ticks:{font:{size:11},color:'#5A748E'}},
+        y:{grid:{color:GRID},ticks:{font:{size:10},color:'#5A748E',
+           callback:v=>opts.yfmt?opts.yfmt(v):fmt(v)},beginAtZero:opts.zero!==false}
+      }
+    }
+  });
+}
+
+let overviewBuilt=false;
+function buildOverviewCharts(){
+  if(overviewBuilt) return; overviewBuilt=true;
+  lineChart('cVessels',YEARS.map(y=>DATA[y].vessels.total),
+    {color:'#64B5F6',fill:'rgba(100,181,246,0.26)',yfmt:v=>(v/1000)+'K',tip:c=>fmt(c)+' vessels'});
+  lineChart('cCargo',YEARS.map(y=>DATA[y].total_trade_tons.total/1e6),
+    {color:'#26C6DA',fill:'rgba(38,198,218,0.26)',yfmt:v=>v+'M',tip:c=>c.toFixed(1)+'M tons'});
+  lineChart('cTeu',YEARS.map(y=>DATA[y].teu_total.total),
+    {color:'#1E88E5',fill:'rgba(30,136,229,0.26)',zero:false,yfmt:v=>(v/1000)+'K',tip:c=>fmt(c)+' TEU'});
+}
+
+/* =================== YEAR EXPLORER =================== */
+let donutChart=null, cargoChart=null, termChart=null, currentYear=null;
+
+/* =================== SHIP HORN ON YEAR CLICK =================== */
+let clickCtx=null, pendingSwitch=null;
+function playClickHorn(){
+  try{
+    if(!clickCtx) clickCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(clickCtx.state==='suspended') clickCtx.resume();
+    const ctx=clickCtx, now=ctx.currentTime;
+    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=520;
+    const g=ctx.createGain(); g.gain.value=0.0001;
+    lp.connect(g); g.connect(ctx.destination);
+    [128,172].forEach(f=>{
+      const o=ctx.createOscillator(); o.type='sawtooth'; o.frequency.value=f;
+      o.connect(lp); o.start(now); o.stop(now+1.5);
+    });
+    g.gain.exponentialRampToValueAtTime(0.17, now+0.07);
+    g.gain.setValueAtTime(0.17, now+0.85);
+    g.gain.exponentialRampToValueAtTime(0.0001, now+1.45);
+  }catch(e){}
+}
+
+function buildYearTabs(){
+  const bar=document.getElementById('yearbar');
+  YEARS.forEach(y=>{
+    const b=document.createElement('button');
+    b.className='ytab';b.textContent=y;b.setAttribute('role','tab');
+    b.addEventListener('click',()=>{
+      if(y===currentYear) return;
+      playClickHorn();                 // horn sounds first
+      clearTimeout(pendingSwitch);
+      const delay=reduceMotion?0:300;  // brief beat, then the stats arrive
+      pendingSwitch=setTimeout(()=>selectYear(y),delay);
+    });
+    bar.appendChild(b);
+  });
+}
+
+function cargoComposition(d){
+  const c=d.cargo_detail||{};
+  if(c.general_cargo_imports==null) return null;
+  return [
+    {label:'General cargo', val:(c.general_cargo_imports||0)+(c.general_cargo_exports||0), color:cssv('--cargo-general')},
+    {label:'Bulk cargo', val:(c.bulk_cargo_imports||0)+(c.bulk_cargo_exports||0), color:cssv('--cargo-bulk')},
+    {label:'Container cargo', val:(c.container_cargo_imports||0)+(c.container_cargo_exports||0), color:cssv('--cargo-container')},
+    {label:'Livestock', val:(c.livestock_imports||0), color:cssv('--cargo-livestock')}
+  ].filter(x=>x.val>0);
+}
+
+function tableRows(d){
+  const v=d.vessels, im=d.imports_tons, ex=d.exports_tons, tr=d.total_trade_tons, tt=d.teu_total;
+  const cell=x=>x==null?'<td class="muted-cell">n/a</td>':`<td>${fmt(x)}</td>`;
+  const rows=[
+    ['Vessels arrived', v.shuwaikh, v.shuaiba, v.doha, v.total],
+    ['Total imports (t)', im.shuwaikh, im.shuaiba, im.doha, im.total],
+    ['Total exports (t)', ex.shuwaikh, ex.shuaiba, ex.doha, ex.total],
+    ['Containers (TEU)', tt.shuwaikh, tt.shuaiba, null, tt.total],
+  ];
+  let body=rows.map(r=>`<tr><td>${r[0]}</td>${cell(r[1])}${cell(r[2])}${cell(r[3])}<td style="color:#fff;font-weight:600">${fmt(r[4])}</td></tr>`).join('');
+  body+=`<tr class="total-row"><td>Total trade (t)</td>${cell(tr.shuwaikh)}${cell(tr.shuaiba)}${cell(tr.doha)}<td>${fmt(tr.total)}</td></tr>`;
+  return body;
+}
+
+function selectYear(year){
+  if(year===currentYear) return;
+  currentYear=year;
+  document.querySelectorAll('.ytab').forEach(t=>{
+    const on=t.textContent===year;
+    t.classList.toggle('active',on);
+    t.setAttribute('aria-selected',on?'true':'false');
+  });
+  const d=DATA[year];
+  const ins=INSIGHT[year];
+  const comp=cargoComposition(d);
+
+  const panel=document.getElementById('yearPanel');
+  panel.innerHTML=`
+    <div class="yp-top">
+      <div class="yp-year num">${year}</div>
+      <div class="yp-insight"><span class="tag">${ins.tag}</span>${ins.text}</div>
+    </div>
+
+    <div class="yp-kpis">
+      <div class="kpi"><div class="k-ic">${icon('ship')}</div>
+        <div class="k-n num" data-count="${d.vessels.total}">0</div>
+        <div class="k-l">Vessels arrived</div></div>
+      <div class="kpi"><div class="k-ic">${icon('scale')}</div>
+        <div class="k-n num" data-count="${d.total_trade_tons.total}" data-m="1" data-suffix="M"><span class="unit">tons</span></div>
+        <div class="k-l">Cargo handled</div></div>
+      <div class="kpi"><div class="k-ic">${icon('container')}</div>
+        <div class="k-n num" data-count="${d.teu_total.total}"><span class="unit">TEU</span></div>
+        <div class="k-l">Container throughput</div></div>
+    </div>
+
+    <div class="yp-grid">
+      <div class="chartcard">
+        <h3>Vessels by Port</h3>
+        <div class="ch-sub">Share of arrivals across the three ports</div>
+        <div class="ch-canvas-wrap"><canvas id="cDonut"></canvas></div>
+      </div>
+      <div class="chartcard">
+        <h3>${comp?'Cargo Mix':'Trade by Port'}</h3>
+        <div class="ch-sub">${comp?'Composition of cargo handled, metric tons':'Total cargo handled by port, metric tons'}</div>
+        ${comp?`<div class="cargo-stack" id="cargoStack"></div><div class="cargo-legend" id="cargoLegend"></div>
+                <div class="ch-canvas-wrap" style="height:150px;margin-top:.6rem"><canvas id="cCargoYr"></canvas></div>`
+               :`<div class="ch-canvas-wrap" style="height:230px"><canvas id="cCargoYr"></canvas></div>`}
+      </div>
+      <div class="chartcard">
+        <h3>Container Terminals</h3>
+        <div class="ch-sub">SCT (Shuwaikh) vs SACT (Shuaiba), TEU</div>
+        <div class="ch-canvas-wrap"><canvas id="cTerm"></canvas></div>
+      </div>
+    </div>
+
+    <div class="tbl-card">
+      <div class="tc-h"><span class="ic">${icon('chart')}</span> ${year} Performance Summary</div>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>Indicator</th><th>Shuwaikh</th><th>Shuaiba</th><th>Doha</th><th>Total</th></tr></thead>
+          <tbody>${tableRows(d)}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  // count-ups
+  panel.querySelectorAll('[data-count]').forEach(countUp);
+
+  // donut: vessels by port
+  if(donutChart) donutChart.destroy();
+  donutChart=new Chart(document.getElementById('cDonut'),{
+    type:'doughnut',
+    data:{labels:['Shuwaikh','Shuaiba','Doha'],
+      datasets:[{data:[d.vessels.shuwaikh,d.vessels.shuaiba,d.vessels.doha],
+        backgroundColor:[cssv('--c-shuwaikh'),cssv('--c-shuaiba'),cssv('--c-doha')],
+        borderColor:'#0A1628',borderWidth:3,hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+      animation:reduceMotion?false:{animateRotate:true,duration:900},
+      plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:10,padding:14,font:{size:11}}},
+        tooltip:{backgroundColor:'#0A1628',borderColor:'rgba(77,208,225,.3)',borderWidth:1,padding:10,
+          callbacks:{label:c=>` ${c.label}: ${fmt(c.parsed)} (${((c.parsed/d.vessels.total)*100).toFixed(1)}%)`}}}}
+  });
+
+  // cargo: composition stack + bar, or trade-by-port bar
+  if(cargoChart) cargoChart.destroy();
+  if(comp){
+    const totalC=comp.reduce((s,x)=>s+x.val,0);
+    const stack=document.getElementById('cargoStack');
+    const legend=document.getElementById('cargoLegend');
+    stack.innerHTML='';legend.innerHTML='';
+    comp.forEach(seg=>{
+      const s=document.createElement('div');s.className='seg';
+      s.style.background=seg.color;s.style.flexGrow='0';
+      s.title=`${seg.label}: ${fmt(seg.val)} t`;
+      stack.appendChild(s);
+      requestAnimationFrame(()=>{setTimeout(()=>{s.style.flexGrow=String(seg.val/totalC);},60);});
+      const l=document.createElement('span');
+      l.innerHTML=`<i style="background:${seg.color}"></i>${seg.label} · ${((seg.val/totalC)*100).toFixed(0)}%`;
+      legend.appendChild(l);
+    });
+    cargoChart=new Chart(document.getElementById('cCargoYr'),{
+      type:'bar',
+      data:{labels:comp.map(c=>c.label.replace(' cargo','')),
+        datasets:[{data:comp.map(c=>c.val/1e6),backgroundColor:comp.map(c=>c.color),
+          borderRadius:5,barThickness:'flex',maxBarThickness:42}]},
+      options:{responsive:true,maintainAspectRatio:false,
+        animation:reduceMotion?false:{duration:900},
+        plugins:{legend:{display:false},tooltip:{backgroundColor:'#0A1628',borderColor:'rgba(77,208,225,.3)',borderWidth:1,padding:9,
+          callbacks:{label:c=>' '+c.parsed.y.toFixed(2)+'M tons'}}},
+        scales:{x:{grid:{display:false},ticks:{font:{size:9},color:'#5A748E'}},
+          y:{grid:{color:GRID},ticks:{font:{size:9},color:'#5A748E',callback:v=>v+'M'},beginAtZero:true}}}
+    });
+  } else {
+    const tr=d.total_trade_tons;
+    cargoChart=new Chart(document.getElementById('cCargoYr'),{
+      type:'bar',
+      data:{labels:['Shuwaikh','Shuaiba','Doha'],
+        datasets:[{data:[tr.shuwaikh/1e6,tr.shuaiba/1e6,(tr.doha||0)/1e6],
+          backgroundColor:[cssv('--c-shuwaikh'),cssv('--c-shuaiba'),cssv('--c-doha')],
+          borderRadius:5,maxBarThickness:60}]},
+      options:{responsive:true,maintainAspectRatio:false,
+        animation:reduceMotion?false:{duration:900},
+        plugins:{legend:{display:false},tooltip:{backgroundColor:'#0A1628',borderColor:'rgba(77,208,225,.3)',borderWidth:1,padding:9,
+          callbacks:{label:c=>' '+c.parsed.y.toFixed(2)+'M tons'}}},
+        scales:{x:{grid:{display:false},ticks:{font:{size:10},color:'#5A748E'}},
+          y:{grid:{color:GRID},ticks:{font:{size:9},color:'#5A748E',callback:v=>v+'M'},beginAtZero:true}}}
+    });
+  }
+
+  // terminal split
+  if(termChart) termChart.destroy();
+  const tt=d.teu_total;
+  termChart=new Chart(document.getElementById('cTerm'),{
+    type:'doughnut',
+    data:{labels:['SCT · Shuwaikh','SACT · Shuaiba'],
+      datasets:[{data:[tt.shuwaikh,tt.shuaiba],
+        backgroundColor:[cssv('--c-shuwaikh'),cssv('--c-shuaiba')],
+        borderColor:'#0A1628',borderWidth:3,hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+      animation:reduceMotion?false:{animateRotate:true,duration:900},
+      plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:10,padding:14,font:{size:11}}},
+        tooltip:{backgroundColor:'#0A1628',borderColor:'rgba(77,208,225,.3)',borderWidth:1,padding:10,
+          callbacks:{label:c=>` ${fmt(c.parsed)} TEU (${((c.parsed/tt.total)*100).toFixed(1)}%)`}}}}
+  });
+}
+
+/* =================== PORT CARDS =================== */
+(function(){
+  const grid=document.getElementById('portGrid');
+  PORTS.forEach(p=>{
+    const facts=p.facts.map(f=>`<div class="pc-fact"><span class="f-l">${f[0]}</span><span class="f-v">${f[1]}</span></div>`).join('');
+    const c=document.createElement('div');c.className='port-card';
+    c.innerHTML=`<span class="pc-tag" style="background:${p.color}"></span>
+      <h3>${p.name}</h3><div class="pc-sub">${p.sub}</div>
+      <div class="pc-desc">${p.desc}</div><div class="pc-facts">${facts}</div>`;
+    grid.appendChild(c);
+  });
+})();
+
+/* =================== REVEAL + LAZY CHART BUILD =================== */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.querySelectorAll && e.target.querySelectorAll('[data-count]').forEach(countUp);
+      if(e.target.id==='overview' || e.target.querySelector && e.target.querySelector('#cVessels')) buildOverviewCharts();
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// ensure overview charts build when its block enters
+const ovObs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){buildOverviewCharts();ovObs.disconnect();}});},{threshold:0.05});
+ovObs.observe(document.getElementById('overview'));
+
+/* hero ticker count-up on load */
+window.addEventListener('load',()=>{
+  document.querySelectorAll('#ticker [data-count]').forEach(countUp);
+});
+
+/* init explorer */
+buildYearTabs();
+selectYear('2019');
+
+/* =================== HARBOR CANVAS =================== */
+(function(){
+  const canvas=document.getElementById('harbor');
+  const ctx=canvas.getContext('2d');
+  let W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+  let stars=[], glints=[], vessels=[], dhows=[], t=0, raf=null, running=true;
+
+  function resize(){
+    W=canvas.clientWidth; H=canvas.clientHeight;
+    canvas.width=W*DPR; canvas.height=H*DPR;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    seed();
+  }
+  function rand(a,b){return a+Math.random()*(b-a);}
+
+  function seed(){
+    const horizon=H*0.52;
+    stars=[];
+    for(let i=0;i<70;i++) stars.push({x:rand(0,W),y:rand(0,horizon*0.85),r:rand(.4,1.3),tw:rand(0,Math.PI*2)});
+    glints=[];
+    for(let i=0;i<60;i++){const gy=rand(horizon+8,H);glints.push({x:rand(0,W),y:gy,len:rand(8,46)*((gy-horizon)/(H-horizon)+.3),sp:rand(.2,.8),ph:rand(0,Math.PI*2)});}
+    // vessels: container ships at varying depths
+    vessels=[];
+    const lanes=[horizon+ (H-horizon)*0.16, horizon+(H-horizon)*0.30, horizon+(H-horizon)*0.50];
+    const conf=[{s:.62,sp:.16,dir:1},{s:.85,sp:.22,dir:-1},{s:1.15,sp:.30,dir:1}];
+    conf.forEach((c,i)=>{
+      vessels.push(makeVessel(lanes[i],c.s,c.sp,c.dir, rand(0,W)));
+    });
+    // a small dhow for Doha
+    dhows=[ makeDhow(horizon+(H-horizon)*0.40, .5, .12, -1, rand(0,W)) ];
+  }
+  function makeVessel(y,scale,sp,dir,x){
+    const ncont=Math.floor(rand(5,9));
+    const cols=[];
+    for(let i=0;i<ncont;i++) cols.push(rand(0,1));
+    return {y,scale,sp,dir,x,ncont,cols, w:160*scale};
+  }
+  function makeDhow(y,scale,sp,dir,x){return {y,scale,sp,dir,x,w:70*scale};}
+
+  function drawSky(){
+    const horizon=H*0.52;
+    const g=ctx.createLinearGradient(0,0,0,horizon);
+    g.addColorStop(0,'#04101F'); g.addColorStop(.55,'#071A30'); g.addColorStop(1,'#0B2440');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,horizon);
+    // soft glow near horizon
+    const gg=ctx.createRadialGradient(W*0.5,horizon,10,W*0.5,horizon,W*0.7);
+    gg.addColorStop(0,'rgba(38,121,170,0.22)'); gg.addColorStop(1,'rgba(38,121,170,0)');
+    ctx.fillStyle=gg; ctx.fillRect(0,0,W,horizon);
+    // stars
+    stars.forEach(s=>{
+      const a=0.4+0.5*Math.sin(t*0.6+s.tw);
+      ctx.globalAlpha=Math.max(0,a)*0.7; ctx.fillStyle='#Bfe3f5';
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,7); ctx.fill();
+    });
+    ctx.globalAlpha=1;
+  }
+
+  function drawSkylineAndCranes(){
+    const horizon=H*0.52;
+    // distant skyline silhouette
+    ctx.fillStyle='#061321';
+    const base=horizon;
+    let x=0;
+    while(x<W){
+      const bw=rand(18,46), bh=rand(10,60)*( x>W*0.2 && x<W*0.75 ? 1.4:0.7);
+      ctx.fillRect(x, base-bh, bw, bh);
+      x+=bw+rand(2,10);
+    }
+    // gantry cranes row near quay
+    const cy=horizon; const craneColor='#0A2138';
+    const n=5;
+    for(let i=0;i<n;i++){
+      const cx=W*(0.08+ i*0.2)+ Math.sin(i)*8;
+      drawCrane(cx,cy,28+ (i%2)*6, craneColor);
+    }
+  }
+  function drawCrane(x,y,h,col){
+    ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=2.4;
+    // legs
+    ctx.beginPath();
+    ctx.moveTo(x-12,y); ctx.lineTo(x-8,y-h);
+    ctx.moveTo(x+12,y); ctx.lineTo(x+8,y-h);
+    ctx.stroke();
+    // vertical mast
+    ctx.beginPath(); ctx.moveTo(x,y-h); ctx.lineTo(x,y-h-h*0.5); ctx.stroke();
+    // boom (angled arm)
+    ctx.beginPath();
+    ctx.moveTo(x,y-h-h*0.5); ctx.lineTo(x+h*1.1,y-h*0.9);
+    ctx.moveTo(x,y-h-h*0.5); ctx.lineTo(x-h*0.5,y-h*0.7);
+    ctx.stroke();
+    // cross beam
+    ctx.beginPath(); ctx.moveTo(x-9,y-h); ctx.lineTo(x+9,y-h); ctx.stroke();
+    // tiny light
+    ctx.fillStyle='rgba(77,208,225,0.9)';
+    ctx.beginPath(); ctx.arc(x+h*1.1,y-h*0.9,1.6,0,7); ctx.fill();
+  }
+
+  function drawWater(){
+    const horizon=H*0.52;
+    const g=ctx.createLinearGradient(0,horizon,0,H);
+    g.addColorStop(0,'#072237'); g.addColorStop(.5,'#051A2B'); g.addColorStop(1,'#030E18');
+    ctx.fillStyle=g; ctx.fillRect(0,horizon,W,H-horizon);
+    // gentle wave lines
+    ctx.strokeStyle='rgba(77,208,225,0.05)'; ctx.lineWidth=1;
+    for(let i=0;i<6;i++){
+      const wy=horizon+ (H-horizon)*(i/6)+ Math.sin(t+i)*2;
+      ctx.beginPath();
+      for(let xx=0;xx<=W;xx+=18){
+        const yy=wy+Math.sin((xx*0.02)+(t*1.2)+i)*1.6;
+        xx===0?ctx.moveTo(xx,yy):ctx.lineTo(xx,yy);
+      }
+      ctx.stroke();
+    }
+    // shimmering glints
+    glints.forEach(gl=>{
+      gl.ph+=0.02*gl.sp;
+      const a=0.10+0.18*Math.abs(Math.sin(gl.ph));
+      ctx.strokeStyle=`rgba(120,200,235,${a})`; ctx.lineWidth=1.4;
+      ctx.beginPath(); ctx.moveTo(gl.x-gl.len/2,gl.y); ctx.lineTo(gl.x+gl.len/2,gl.y); ctx.stroke();
+    });
+  }
+
+  function drawVessel(v){
+    const x=v.x, y=v.y, s=v.scale;
+    const hullW=120*s, hullH=14*s, deckH=10*s, contW=hullW/v.ncont;
+    ctx.save();
+    ctx.translate(x,y);
+    // reflection (faint, flipped)
+    ctx.globalAlpha=0.16;
+    ctx.scale(1,-1); ctx.translate(0,-2);
+    drawVesselBody(0,0,hullW,hullH,deckH,contW,v,true);
+    ctx.scale(1,-1); ctx.translate(0,-2);
+    ctx.globalAlpha=1;
+    drawVesselBody(0,0,hullW,hullH,deckH,contW,v,false);
+    ctx.restore();
+  }
+  function drawVesselBody(x,y,hullW,hullH,deckH,contW,v,isRef){
+    const s=v.scale;
+    // hull
+    ctx.fillStyle=isRef?'#0c2236':'#0E2A44';
+    ctx.beginPath();
+    ctx.moveTo(x-hullW/2,y);
+    ctx.lineTo(x+hullW/2,y);
+    ctx.lineTo(x+hullW/2-8*s,y+hullH);
+    ctx.lineTo(x-hullW/2+5*s,y+hullH);
+    ctx.closePath(); ctx.fill();
+    // containers
+    const palette=['#1565C0','#1E88E5','#26C6DA','#3B6E8F','#214E6B','#0E7C9E'];
+    for(let i=0;i<v.ncont;i++){
+      const cx=x-hullW/2 + i*contW + 2;
+      const ch=deckH*(0.7+v.cols[i]*0.6);
+      ctx.fillStyle=isRef? 'rgba(60,120,160,0.6)' : palette[i%palette.length];
+      ctx.fillRect(cx, y-ch, contW-2, ch);
+    }
+    // bridge tower at stern
+    ctx.fillStyle=isRef?'#16344e':'#13344F';
+    const bx=x+hullW/2-16*s;
+    ctx.fillRect(bx, y-deckH*1.9, 12*s, deckH*1.9);
+    if(!isRef){
+      // lit windows
+      ctx.fillStyle='rgba(255,214,140,0.9)';
+      for(let r=0;r<3;r++) for(let c=0;c<2;c++)
+        ctx.fillRect(bx+2+c*5*s, y-deckH*1.7+r*4*s, 2.4*s, 2.2*s);
+      // navigation light
+      ctx.fillStyle='rgba(120,230,255,0.95)';
+      ctx.beginPath(); ctx.arc(bx+6*s, y-deckH*2.1, 1.8*s,0,7); ctx.fill();
+    }
+  }
+
+  function drawDhow(d){
+    const x=d.x,y=d.y,s=d.scale;
+    ctx.save(); ctx.translate(x,y);
+    // reflection
+    ctx.globalAlpha=0.14; ctx.scale(1,-1); ctx.translate(0,-2);
+    dhowBody(s,true); ctx.scale(1,-1); ctx.translate(0,-2);
+    ctx.globalAlpha=1; dhowBody(s,false);
+    ctx.restore();
+  }
+  function dhowBody(s,isRef){
+    ctx.fillStyle=isRef?'#15324a':'#13314A';
+    ctx.beginPath();
+    ctx.moveTo(-34*s,0); ctx.quadraticCurveTo(0,9*s,34*s,-2*s);
+    ctx.lineTo(28*s,6*s); ctx.quadraticCurveTo(0,12*s,-30*s,6*s); ctx.closePath(); ctx.fill();
+    // mast + sail hint
+    ctx.strokeStyle=isRef?'#15324a':'#1B405E'; ctx.lineWidth=1.6*s;
+    ctx.beginPath(); ctx.moveTo(2*s,0); ctx.lineTo(2*s,-26*s); ctx.stroke();
+    if(!isRef){ctx.fillStyle='rgba(255,210,140,0.85)';ctx.beginPath();ctx.arc(-2*s,-2*s,1.4*s,0,7);ctx.fill();}
+  }
+
+  // buoy with blinking light
+  let buoyBlink=0;
+  function drawBuoy(){
+    const horizon=H*0.52;
+    const bx=W*0.82, by=horizon+(H-horizon)*0.22;
+    ctx.fillStyle='#0E2A44';
+    ctx.beginPath(); ctx.moveTo(bx-4,by); ctx.lineTo(bx+4,by); ctx.lineTo(bx+2,by+8); ctx.lineTo(bx-2,by+8); ctx.closePath(); ctx.fill();
+    buoyBlink+=0.03;
+    const on=Math.sin(buoyBlink)>0.3;
+    if(on){
+      ctx.fillStyle='rgba(255,90,90,0.95)';
+      ctx.beginPath(); ctx.arc(bx,by-2,2.4,0,7); ctx.fill();
+      ctx.fillStyle='rgba(255,90,90,0.25)';
+      ctx.beginPath(); ctx.arc(bx,by-2,6,0,7); ctx.fill();
+    }
+  }
+
+  function frame(){
+    if(!running){return;}
+    t+=0.016;
+    ctx.clearRect(0,0,W,H);
+    drawSky();
+    drawSkylineAndCranes();
+    drawWater();
+    drawBuoy();
+    // move + draw vessels (sorted so nearer drawn last)
+    [...dhows,...vessels].sort((a,b)=>a.y-b.y).forEach(o=>{
+      o.x+=o.sp*o.dir;
+      const pad=o.w+60;
+      if(o.dir>0 && o.x> W+pad) o.x=-pad;
+      if(o.dir<0 && o.x< -pad) o.x=W+pad;
+      if(o.ncont!==undefined) drawVessel(o); else drawDhow(o);
+    });
+    raf=requestAnimationFrame(frame);
+  }
+
+  function start(){ if(!raf){running=true; raf=requestAnimationFrame(frame);} }
+  function stop(){ running=false; if(raf){cancelAnimationFrame(raf); raf=null;} }
+
+  resize();
+  window.addEventListener('resize',()=>{DPR=Math.min(window.devicePixelRatio||1,2);resize();});
+  document.addEventListener('visibilitychange',()=>{document.hidden?stop():start();});
+
+  if(reduceMotion){
+    // draw a single static frame
+    t=2.2; ctx.clearRect(0,0,W,H);
+    drawSky();drawSkylineAndCranes();drawWater();drawBuoy();
+    [...dhows,...vessels].forEach(o=>{o.ncont!==undefined?drawVessel(o):drawDhow(o);});
+  } else {
+    start();
+  }
+})();
+
+/* =================== SYNTHESIZED HARBOR AMBIENCE =================== */
+(function(){
+  const btn=document.getElementById('soundBtn');
+  const label=document.getElementById('soundLabel');
+  let actx=null, master=null, on=false, timers=[], nodes=[];
+
+  function noiseBuffer(ctx){
+    const len=ctx.sampleRate*2;
+    const buf=ctx.createBuffer(1,len,ctx.sampleRate);
+    const d=buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+    return buf;
+  }
+
+  function startAudio(){
+    actx=new (window.AudioContext||window.webkitAudioContext)();
+    master=actx.createGain();
+    master.gain.value=0.0001;
+    master.connect(actx.destination);
+    master.gain.exponentialRampToValueAtTime(0.16, actx.currentTime+1.2);
+
+    // ---- sea wash: filtered looping noise with slow gain LFO ----
+    const sea=actx.createBufferSource(); sea.buffer=noiseBuffer(actx); sea.loop=true;
+    const seaF=actx.createBiquadFilter(); seaF.type='lowpass'; seaF.frequency.value=520; seaF.Q.value=0.6;
+    const seaG=actx.createGain(); seaG.gain.value=0.5;
+    sea.connect(seaF).connect(seaG).connect(master);
+    const lfo=actx.createOscillator(); lfo.frequency.value=0.12;
+    const lfoG=actx.createGain(); lfoG.gain.value=0.28;
+    lfo.connect(lfoG).connect(seaG.gain);
+    sea.start(); lfo.start();
+    nodes.push(sea,lfo);
+
+    // ---- wind: higher filtered noise, very soft ----
+    const wind=actx.createBufferSource(); wind.buffer=noiseBuffer(actx); wind.loop=true;
+    const windF=actx.createBiquadFilter(); windF.type='bandpass'; windF.frequency.value=900; windF.Q.value=0.5;
+    const windG=actx.createGain(); windG.gain.value=0.05;
+    wind.connect(windF).connect(windG).connect(master);
+    const wlfo=actx.createOscillator(); wlfo.frequency.value=0.07;
+    const wlfoG=actx.createGain(); wlfoG.gain.value=0.03;
+    wlfo.connect(wlfoG).connect(windG.gain);
+    wind.start(); wlfo.start();
+    nodes.push(wind,wlfo);
+
+    // ---- low harbor drone ----
+    const drone=actx.createOscillator(); drone.type='sine'; drone.frequency.value=58;
+    const droneG=actx.createGain(); droneG.gain.value=0.04;
+    drone.connect(droneG).connect(master); drone.start();
+    nodes.push(drone);
+
+    scheduleHorn();
+    scheduleGull();
+  }
+
+  function shipHorn(){
+    if(!actx||!on) return;
+    const now=actx.currentTime;
+    const g=actx.createGain(); g.gain.value=0.0001; g.connect(master);
+    [110,146.8].forEach((f,i)=>{
+      const o=actx.createOscillator(); o.type='sawtooth'; o.frequency.value=f;
+      const of=actx.createBiquadFilter(); of.type='lowpass'; of.frequency.value=420;
+      o.connect(of).connect(g); o.start(now); o.stop(now+2.6);
+    });
+    g.gain.exponentialRampToValueAtTime(0.13, now+0.4);
+    g.gain.setValueAtTime(0.13, now+1.6);
+    g.gain.exponentialRampToValueAtTime(0.0001, now+2.5);
+  }
+  function scheduleHorn(){
+    const wait=(14+Math.random()*22)*1000;
+    timers.push(setTimeout(()=>{shipHorn();scheduleHorn();},wait));
+  }
+  function gull(){
+    if(!actx||!on) return;
+    const now=actx.currentTime;
+    const o=actx.createOscillator(); o.type='triangle';
+    const g=actx.createGain(); g.gain.value=0.0001; g.connect(master);
+    o.connect(g);
+    o.frequency.setValueAtTime(1200,now);
+    o.frequency.exponentialRampToValueAtTime(2100,now+0.12);
+    o.frequency.exponentialRampToValueAtTime(900,now+0.3);
+    g.gain.exponentialRampToValueAtTime(0.03,now+0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001,now+0.34);
+    o.start(now); o.stop(now+0.4);
+  }
+  function scheduleGull(){
+    const wait=(9+Math.random()*16)*1000;
+    timers.push(setTimeout(()=>{gull(); if(Math.random()>0.5)setTimeout(gull,260); scheduleGull();},wait));
+  }
+
+  function stopAudio(){
+    if(!actx) return;
+    const now=actx.currentTime;
+    master.gain.cancelScheduledValues(now);
+    master.gain.setValueAtTime(master.gain.value,now);
+    master.gain.exponentialRampToValueAtTime(0.0001, now+0.6);
+    timers.forEach(clearTimeout); timers=[];
+    setTimeout(()=>{try{nodes.forEach(n=>n.stop&&n.stop());}catch(e){} try{actx.close();}catch(e){} actx=null;nodes=[];},700);
+  }
+
+  btn.addEventListener('click',()=>{
+    on=!on;
+    btn.classList.toggle('on',on);
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    label.textContent= on? 'Sound on' : 'Harbor sound';
+    if(on){ startAudio(); } else { stopAudio(); }
+  });
+})();
+</script>
+
+<script>
+/* ================================================================
+   SOUND EFFECTS LIBRARY (synthesized, shared AudioContext)
+   ================================================================ */
+const SFX=(function(){
+  let ctx=null;
+  function get(){
+    if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state==='suspended') ctx.resume();
+    return ctx;
+  }
+  function noiseBuf(c,dur){
+    const len=Math.floor(c.sampleRate*dur);
+    const b=c.createBuffer(1,len,c.sampleRate);
+    const d=b.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+    return b;
+  }
+  // metallic door creak: wobbling resonant tone + filtered noise
+  function creak(dur){
+    dur=dur||1.1; const c=get(), now=c.currentTime;
+    const out=c.createGain(); out.gain.value=0.0001; out.connect(c.destination);
+    const o=c.createOscillator(); o.type='sawtooth'; o.frequency.value=210;
+    const lfo=c.createOscillator(); lfo.type='triangle'; lfo.frequency.value=9.5;
+    const lfoG=c.createGain(); lfoG.gain.value=55; lfo.connect(lfoG).connect(o.frequency);
+    const bp=c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=430; bp.Q.value=7;
+    o.connect(bp).connect(out);
+    const ns=c.createBufferSource(); ns.buffer=noiseBuf(c,dur);
+    const nf=c.createBiquadFilter(); nf.type='bandpass'; nf.frequency.value=1300; nf.Q.value=1.8;
+    const nG=c.createGain(); nG.gain.value=0.25; ns.connect(nf).connect(nG).connect(out);
+    out.gain.linearRampToValueAtTime(0.09, now+0.12);
+    out.gain.linearRampToValueAtTime(0.05, now+dur*0.5);
+    out.gain.linearRampToValueAtTime(0.08, now+dur*0.82);
+    out.gain.exponentialRampToValueAtTime(0.0001, now+dur);
+    o.start(now); o.stop(now+dur); lfo.start(now); lfo.stop(now+dur); ns.start(now); ns.stop(now+dur);
+  }
+  // metallic latch clang: inharmonic partials + noise transient
+  function clang(){
+    const c=get(), now=c.currentTime;
+    const out=c.createGain(); out.gain.value=0.9; out.connect(c.destination);
+    [1,2.76,5.4,8.93].forEach((r,i)=>{
+      const o=c.createOscillator(); o.type=i<2?'triangle':'square'; o.frequency.value=190*r;
+      const g=c.createGain(); g.gain.value=(0.22/(i+1));
+      o.connect(g).connect(out);
+      g.gain.setValueAtTime(g.gain.value,now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now+0.55/(i*0.6+1));
+      o.start(now); o.stop(now+0.7);
+    });
+    const ns=c.createBufferSource(); ns.buffer=noiseBuf(c,0.12);
+    const nf=c.createBiquadFilter(); nf.type='highpass'; nf.frequency.value=3200;
+    const nG=c.createGain(); nG.gain.value=0.28; ns.connect(nf).connect(nG).connect(out);
+    nG.gain.exponentialRampToValueAtTime(0.0001, now+0.13);
+    ns.start(now); ns.stop(now+0.13);
+  }
+  // low close thud
+  function thud(){
+    const c=get(), now=c.currentTime;
+    const o=c.createOscillator(); o.type='sine';
+    o.frequency.setValueAtTime(92,now); o.frequency.exponentialRampToValueAtTime(44,now+0.25);
+    const g=c.createGain(); g.gain.value=0.0001; o.connect(g).connect(c.destination);
+    g.gain.exponentialRampToValueAtTime(0.32, now+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now+0.42);
+    o.start(now); o.stop(now+0.45);
+    const ns=c.createBufferSource(); ns.buffer=noiseBuf(c,0.1);
+    const nf=c.createBiquadFilter(); nf.type='lowpass'; nf.frequency.value=420;
+    const nG=c.createGain(); nG.gain.value=0.2; ns.connect(nf).connect(nG).connect(c.destination);
+    nG.gain.exponentialRampToValueAtTime(0.0001, now+0.12); ns.start(now); ns.stop(now+0.12);
+  }
+  // wooden lid creak: clicky, higher band
+  function woodCreak(){
+    const c=get(), now=c.currentTime, dur=0.85;
+    const out=c.createGain(); out.gain.value=0.0001; out.connect(c.destination);
+    const o=c.createOscillator(); o.type='triangle'; o.frequency.value=320;
+    const lfo=c.createOscillator(); lfo.type='square'; lfo.frequency.value=14;
+    const lfoG=c.createGain(); lfoG.gain.value=80; lfo.connect(lfoG).connect(o.frequency);
+    const bp=c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1100; bp.Q.value=5;
+    o.connect(bp).connect(out);
+    out.gain.linearRampToValueAtTime(0.07, now+0.08);
+    out.gain.linearRampToValueAtTime(0.04, now+dur*0.6);
+    out.gain.exponentialRampToValueAtTime(0.0001, now+dur);
+    o.start(now); o.stop(now+dur); lfo.start(now); lfo.stop(now+dur);
+  }
+  // grain pour: high filtered noise wash
+  function grainPour(dur){
+    dur=dur||1.5; const c=get(), now=c.currentTime;
+    const ns=c.createBufferSource(); ns.buffer=noiseBuf(c,dur);
+    const hp=c.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=2600;
+    const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=8500;
+    const g=c.createGain(); g.gain.value=0.0001;
+    ns.connect(hp).connect(lp).connect(g).connect(c.destination);
+    g.gain.linearRampToValueAtTime(0.14, now+0.18);
+    g.gain.setValueAtTime(0.14, now+dur*0.5);
+    g.gain.exponentialRampToValueAtTime(0.0001, now+dur);
+    ns.start(now); ns.stop(now+dur);
+  }
+  return {get,creak,clang,thud,woodCreak,grainPour};
+})();
+
+/* ================================================================
+   3D INTERACTIVE CARGO SCENE (Three.js)
+   ================================================================ */
+(function(){
+  const canvas=document.getElementById('stage3d');
+  const wrap=document.getElementById('stageWrap');
+  function webglOK(){try{const c=document.createElement('canvas');
+    return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')));}catch(e){return false;}}
+  if(!window.THREE || !webglOK()){
+    wrap.innerHTML='<div class="stage-fallback">The interactive 3D cargo scene needs WebGL. Explore the year-by-year statistics below instead.</div>';
+    return;
+  }
+
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+  /* ---- textures ---- */
+  function corrugated(base,ridge,rib){
+    const cv=document.createElement('canvas');cv.width=cv.height=64;
+    const x=cv.getContext('2d');x.fillStyle=base;x.fillRect(0,0,64,64);
+    for(let i=0;i<64;i+=rib){const g=x.createLinearGradient(i,0,i+rib,0);
+      g.addColorStop(0,ridge);g.addColorStop(.5,base);g.addColorStop(1,ridge);
+      x.fillStyle=g;x.fillRect(i,0,rib,64);}
+    const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,1);return t;
+  }
+  function planks(){
+    const cv=document.createElement('canvas');cv.width=cv.height=64;
+    const x=cv.getContext('2d');x.fillStyle='#6E5A43';x.fillRect(0,0,64,64);
+    for(let i=0;i<64;i+=14){x.fillStyle='rgba(40,30,20,.55)';x.fillRect(0,i,64,2);
+      x.fillStyle='rgba(150,125,95,.25)';x.fillRect(0,i+2,64,2);}
+    for(let k=0;k<120;k++){x.fillStyle='rgba(40,30,20,'+(Math.random()*.12)+')';
+      x.fillRect(Math.random()*64,Math.random()*64,2,1);}
+    const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);return t;
+  }
+
+  /* ---- renderer / scene / camera ---- */
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setClearColor(0x061320,1);
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.Fog(0x061320, 12, 26);
+  const camera=new THREE.PerspectiveCamera(46,1,0.1,100);
+  camera.position.set(0,2.7,8.6); camera.lookAt(0,0.5,0);
+
+  const stage=new THREE.Group(); scene.add(stage);
+
+  /* ---- lights ---- */
+  const amb=new THREE.AmbientLight(0x2c4a68,0.7); scene.add(amb);
+  const key=new THREE.DirectionalLight(0xcfe0ff,0.85); key.position.set(6,9,6);
+  key.castShadow=true; key.shadow.mapSize.set(1024,1024);
+  key.shadow.camera.near=1; key.shadow.camera.far=30;
+  key.shadow.camera.left=-9; key.shadow.camera.right=9; key.shadow.camera.top=9; key.shadow.camera.bottom=-9;
+  scene.add(key);
+  const rim=new THREE.DirectionalLight(0x26C6DA,0.4); rim.position.set(-7,3,-5); scene.add(rim);
+  const fill=new THREE.PointLight(0x88bbff,0.35,40); fill.position.set(0,4,9); scene.add(fill);
+
+  /* ---- floor ---- */
+  const floorTex=(function(){
+    const cv=document.createElement('canvas');cv.width=cv.height=128;
+    const x=cv.getContext('2d');x.fillStyle='#08182a';x.fillRect(0,0,128,128);
+    x.strokeStyle='rgba(38,198,218,.10)';x.lineWidth=1;
+    for(let i=0;i<=128;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i,128);x.stroke();
+      x.beginPath();x.moveTo(0,i);x.lineTo(128,i);x.stroke();}
+    const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(8,8);return t;
+  })();
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),
+    new THREE.MeshStandardMaterial({map:floorTex,color:0x14304a,metalness:.3,roughness:.85}));
+  floor.rotation.x=-Math.PI/2; floor.position.y=0; floor.receiveShadow=true; stage.add(floor);
+
+  const clickMeshes=[];
+
+  /* ============ SHIPPING CONTAINER ============ */
+  function makeContainer(){
+    const W=2.2,H=2.3,L=3.4, t=0.09;
+    const g=new THREE.Group(); g.position.set(-2.15,H/2,0); g.rotation.y=-0.32;
+    const corr=corrugated('#2F5F8C','#3E7AAE',6);
+    const corrD=corrugated('#264E73','#356A97',6);
+    const bodyMat=new THREE.MeshStandardMaterial({map:corr,color:0xffffff,metalness:.55,roughness:.55});
+    const doorMat=new THREE.MeshStandardMaterial({map:corrD,color:0xffffff,metalness:.55,roughness:.55});
+    const frameMat=new THREE.MeshStandardMaterial({color:0x13314c,metalness:.7,roughness:.4});
+    const barMat=new THREE.MeshStandardMaterial({color:0x9fc3d4,metalness:.9,roughness:.25});
+    function panel(w,h,d,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+      m.castShadow=true;m.receiveShadow=true;return m;}
+    // shell
+    const floorP=panel(W,t,L,bodyMat); floorP.position.y=-H/2; g.add(floorP);
+    const roofP=panel(W,t,L,bodyMat); roofP.position.y=H/2; g.add(roofP);
+    const backP=panel(W,H,t,bodyMat); backP.position.z=-L/2; g.add(backP);
+    const leftP=panel(t,H,L,bodyMat); leftP.position.x=-W/2; g.add(leftP);
+    const rightP=panel(t,H,L,bodyMat); rightP.position.x=W/2; g.add(rightP);
+    [floorP,roofP,backP,leftP,rightP].forEach(m=>{m.userData.obj='container';clickMeshes.push(m);});
+    // corner posts
+    [[-W/2,-L/2],[W/2,-L/2],[-W/2,L/2],[W/2,L/2]].forEach(p=>{
+      const post=panel(0.13,H+0.04,0.13,frameMat);post.position.set(p[0],0,p[1]);g.add(post);});
+    // doors (hinged at front corners)
+    function door(side){
+      const pivot=new THREE.Group();
+      pivot.position.set(side*W/2,0,L/2);
+      const dw=W/2-0.05;
+      const m=panel(dw,H-0.12,0.07,doorMat);
+      m.position.x=-side*dw/2;            // span from corner toward center
+      m.userData.obj='container'; clickMeshes.push(m);
+      pivot.add(m);
+      // locking bars + handle
+      for(let k=-1;k<=1;k+=2){
+        const bar=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,H-0.3,10),barMat);
+        bar.position.set(-side*dw/2 + k*dw*0.28, 0, 0.06); bar.castShadow=true;
+        pivot.add(bar);
+        const handle=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.07,0.07),barMat);
+        handle.position.set(-side*dw/2 + k*dw*0.28, -0.1, 0.12); pivot.add(handle);
+      }
+      g.add(pivot); return pivot;
+    }
+    const doorL=door(-1), doorR=door(1);
+    // interior cargo (mini containers)
+    const cargo=[];
+    const palette=[0x1565C0,0x26C6DA,0x3B6E8F,0x1E88E5,0x214E6B,0x0E7C9E];
+    const spots=[[-0.45,-H/2+0.45,-0.7,0.85,0.85,0.95],[0.5,-H/2+0.4,-0.5,0.8,0.7,0.8],
+      [-0.4,-H/2+0.4,0.55,0.78,0.72,0.85],[0.5,-H/2+0.42,0.6,0.8,0.78,0.8],
+      [0.02,-H/2+1.15,-0.6,0.8,0.6,0.85],[-0.05,-H/2+1.08,0.55,0.78,0.6,0.8]];
+    spots.forEach((s,i)=>{
+      const m=new THREE.Mesh(new THREE.BoxGeometry(s[3],s[4],s[5]),
+        new THREE.MeshStandardMaterial({color:palette[i%palette.length],metalness:.4,roughness:.6,transparent:true,opacity:0}));
+      m.castShadow=true; m.receiveShadow=true;
+      m.position.set(s[0], s[1]-0.25, s[2]);
+      m.userData.ty=s[1]; m.userData.to=0.96;
+      g.add(m); cargo.push(m);
+    });
+    // interior light
+    const light=new THREE.PointLight(0xffd9a0,0,5,2); light.position.set(0,0.4,0.4); g.add(light);
+
+    stage.add(g);
+    return {
+      group:g, state:'closed',
+      tgtL:0,tgtR:0,tgtLight:0,
+      open(){this.state='open';this.tgtL=-1.95;this.tgtR=1.95;this.tgtLight=1.6;
+        cargo.forEach(m=>{m.userData.to=0.96;m.userData.ty=m.userData.ty;});
+        SFX.creak(1.05); setTimeout(()=>SFX.clang(),1000);},
+      close(){this.state='closed';this.tgtL=0;this.tgtR=0;this.tgtLight=0;
+        cargo.forEach(m=>{m.userData.to=0;}); SFX.thud();},
+      update(dt){const s=Math.min(1,dt*(reduceMotion?12:3.2));
+        doorL.rotation.y=lerp(doorL.rotation.y,this.tgtL,s);
+        doorR.rotation.y=lerp(doorR.rotation.y,this.tgtR,s);
+        light.intensity=lerp(light.intensity,this.tgtLight,Math.min(1,dt*4));
+        cargo.forEach(m=>{
+          const ty=(this.state==='open')?m.userData.ty:(m.userData.ty-0.25);
+          m.position.y=lerp(m.position.y,ty,s);
+          m.material.opacity=lerp(m.material.opacity,m.userData.to,s);
+        });}
+    };
+  }
+
+  /* ============ GRAIN CRATE ============ */
+  function makeCrate(){
+    const W=1.9,H=1.6,D=1.9,t=0.12;
+    const g=new THREE.Group(); g.position.set(2.5,H/2,0.2); g.rotation.y=0.3;
+    const woodTex=planks();
+    const woodMat=new THREE.MeshStandardMaterial({map:woodTex,color:0xffffff,metalness:.05,roughness:.85});
+    const frameMat=new THREE.MeshStandardMaterial({color:0x4a3a28,metalness:.1,roughness:.8});
+    function panel(w,h,d,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+      m.castShadow=true;m.receiveShadow=true;m.userData.obj='crate';clickMeshes.push(m);return m;}
+    const floorP=panel(W,t,D,woodMat); floorP.position.y=-H/2; g.add(floorP);
+    const backP=panel(W,H,t,woodMat); backP.position.z=-D/2; g.add(backP);
+    const frontP=panel(W,H,t,woodMat); frontP.position.z=D/2; g.add(frontP);
+    const leftP=panel(t,H,D,woodMat); leftP.position.x=-W/2; g.add(leftP);
+    const rightP=panel(t,H,D,woodMat); rightP.position.x=W/2; g.add(rightP);
+    // corner battens
+    [[-W/2,-D/2],[W/2,-D/2],[-W/2,D/2],[W/2,D/2]].forEach(p=>{
+      const b=new THREE.Mesh(new THREE.BoxGeometry(0.1,H+0.02,0.1),frameMat);
+      b.position.set(p[0],0,p[1]);b.castShadow=true;g.add(b);});
+    // grain sacks (ellipsoids)
+    const sackMat=new THREE.MeshStandardMaterial({color:0xC9B68A,metalness:0,roughness:.95});
+    const sackGeo=new THREE.SphereGeometry(0.42,16,12);
+    [[-0.35,-H/2+0.32,-0.3],[0.32,-H/2+0.3,-0.32],[0,-H/2+0.34,0.32],[-0.05,-H/2+0.7,0]].forEach(p=>{
+      const sk=new THREE.Mesh(sackGeo,sackMat);
+      sk.position.set(p[0],p[1],p[2]); sk.scale.set(1.05,0.78,0.92);
+      sk.rotation.y=Math.random()*1.5; sk.castShadow=true;sk.receiveShadow=true;g.add(sk);});
+    // lid (hinged at back-top edge)
+    const lidPivot=new THREE.Group(); lidPivot.position.set(0,H/2,-D/2);
+    const lid=panel(W+0.06,t,D+0.06,woodMat); lid.position.set(0,0,D/2); lidPivot.add(lid);
+    g.add(lidPivot);
+    // grain pour particles
+    const N=90; const gpos=new Float32Array(N*3); const gvel=[];
+    for(let i=0;i<N;i++){gpos[i*3]=(Math.random()-.5)*1.2;gpos[i*3+1]=H/2+Math.random()*0.6;gpos[i*3+2]=(Math.random()-.5)*1.2;
+      gvel.push({x:(Math.random()-.5)*0.3,y:-(1.4+Math.random()*1.4),z:(Math.random()-.5)*0.3});}
+    const ggeo=new THREE.BufferGeometry(); ggeo.setAttribute('position',new THREE.BufferAttribute(gpos,3));
+    const gmat=new THREE.PointsMaterial({color:0xCEBB8F,size:0.07,transparent:true,opacity:0});
+    const grain=new THREE.Points(ggeo,gmat); grain.visible=false; g.add(grain);
+
+    stage.add(g);
+    return {
+      group:g, state:'closed', tgtLid:0, pouring:false, pourT:0,
+      open(){this.state='open';this.tgtLid=-1.25;
+        this.pouring=true;this.pourT=0;grain.visible=true;gmat.opacity=0.9;
+        const p=ggeo.attributes.position.array;
+        for(let i=0;i<N;i++){p[i*3]=(Math.random()-.5)*1.2;p[i*3+1]=H/2+0.1+Math.random()*0.5;p[i*3+2]=(Math.random()-.5)*1.2;}
+        ggeo.attributes.position.needsUpdate=true;
+        SFX.woodCreak(); setTimeout(()=>SFX.grainPour(1.4),300);},
+      close(){this.state='closed';this.tgtLid=0;this.pouring=false;grain.visible=false;SFX.thud();},
+      update(dt){const s=Math.min(1,dt*(reduceMotion?12:3.2));
+        lid.parent.rotation.x=lerp(lid.parent.rotation.x,this.tgtLid,s);
+        if(this.pouring){this.pourT+=dt;const p=ggeo.attributes.position.array;
+          for(let i=0;i<N;i++){p[i*3]+=gvel[i].x*dt;p[i*3+1]+=gvel[i].y*dt;p[i*3+2]+=gvel[i].z*dt;
+            if(p[i*3+1]<-H/2+0.15)p[i*3+1]=-H/2+0.15;}
+          ggeo.attributes.position.needsUpdate=true;
+          gmat.opacity=Math.max(0,0.9*(1-this.pourT/1.5));
+          if(this.pourT>1.5){this.pouring=false;grain.visible=false;}}}
+    };
+  }
+
+  const container=makeContainer();
+  const crate=makeCrate();
+  const anyOpen=()=>container.state==='open'||crate.state==='open';
+
+  /* ---- reveal card ---- */
+  const card=document.getElementById('revealCard');
+  const body=document.getElementById('revealBody');
+  const hint=document.getElementById('stageHint');
+  function barHTML(label,val,total,color,isM){
+    const pct=(val/total)*100;
+    const v=isM?(val/1e6).toFixed(1)+'M':fmt(val);
+    return `<div class="rc-bar"><div class="rb-top"><span class="rb-l">${label}</span>`+
+      `<span class="rb-v">${v} \u00B7 ${pct.toFixed(1)}%</span></div>`+
+      `<div class="rb-track"><div class="rb-fill" data-w="${pct}" style="background:${color}"></div></div></div>`;
+  }
+  function revealHTML(type){
+    const d=DATA['2025'];
+    if(type==='teu'){
+      const t=d.teu_total;
+      return `<div class="rc-tag">${icon('container')} Containers \u00B7 2025</div>`+
+        `<h3>Container Throughput</h3>`+
+        `<div class="rc-big num" data-count="${t.total}">0<span class="unit">TEU</span></div>`+
+        `<div class="rc-sub">Twenty-foot equivalent units handled across both container terminals.</div>`+
+        `<div class="rc-row">${barHTML('SCT \u00B7 Shuwaikh',t.shuwaikh,t.total,'var(--c-shuwaikh)')}`+
+        `${barHTML('SACT \u00B7 Shuaiba',t.shuaiba,t.total,'var(--c-shuaiba)')}</div>`;
+    }
+    const tr=d.total_trade_tons;
+    return `<div class="rc-tag">${icon('scale')} Cargo \u00B7 2025</div>`+
+      `<h3>Total Cargo Handled</h3>`+
+      `<div class="rc-big num" data-count="${tr.total}" data-m="1" data-suffix="M">0<span class="unit">tons</span></div>`+
+      `<div class="rc-sub">Total imports and exports across Shuwaikh, Shuaiba and Doha.</div>`+
+      `<div class="rc-row">${barHTML('Shuwaikh',tr.shuwaikh,tr.total,'var(--c-shuwaikh)',true)}`+
+      `${barHTML('Shuaiba',tr.shuaiba,tr.total,'var(--c-shuaiba)',true)}`+
+      `${barHTML('Doha',tr.doha,tr.total,'var(--c-doha)',true)}</div>`;
+  }
+  function showReveal(type){
+    body.innerHTML=revealHTML(type); card.classList.add('show');
+    body.querySelectorAll('[data-count]').forEach(countUp);
+    setTimeout(()=>body.querySelectorAll('.rb-fill').forEach(f=>f.style.width=f.dataset.w+'%'),140);
+  }
+  function hideReveal(){ card.classList.remove('show'); }
+
+  function toggle(which){
+    hint.classList.add('gone');
+    if(which==='container'){
+      if(container.state==='open'){container.close();hideReveal();}
+      else{ if(crate.state==='open')crate.close(); container.open(); showReveal('teu'); }
+    }else if(which==='crate'){
+      if(crate.state==='open'){crate.close();hideReveal();}
+      else{ if(container.state==='open')container.close(); crate.open(); showReveal('cargo'); }
+    }
+  }
+  document.getElementById('revealClose').addEventListener('click',()=>{
+    if(container.state==='open')container.close();
+    if(crate.state==='open')crate.close();
+    hideReveal();
+  });
+
+  /* ---- pointer: drag-orbit vs click ---- */
+  const raycaster=new THREE.Raycaster(); const ptr=new THREE.Vector2();
+  let down=false,dragging=false,moved=0,lastX=0,lastY=0;
+  let yaw=-0.18, pitch=0.0;
+  function pos(e){const tch=e.touches&&e.touches[0];return{x:(tch||e).clientX,y:(tch||e).clientY};}
+  function onDown(e){const p=pos(e);down=true;dragging=false;moved=0;lastX=p.x;lastY=p.y;}
+  function onMove(e){if(!down)return;const p=pos(e);const dx=p.x-lastX,dy=p.y-lastY;lastX=p.x;lastY=p.y;
+    moved+=Math.abs(dx)+Math.abs(dy);
+    if(moved>6){dragging=true;yaw+=dx*0.006;pitch=clamp(pitch+dy*0.004,-0.22,0.4);}}
+  function onUp(e){
+    if(down&&!dragging&&moved<=6){
+      const r=canvas.getBoundingClientRect();
+      const cx=(e.changedTouches&&e.changedTouches[0])?e.changedTouches[0].clientX:(e.clientX!=null?e.clientX:lastX);
+      const cy=(e.changedTouches&&e.changedTouches[0])?e.changedTouches[0].clientY:(e.clientY!=null?e.clientY:lastY);
+      ptr.x=((cx-r.left)/r.width)*2-1; ptr.y=-((cy-r.top)/r.height)*2+1;
+      raycaster.setFromCamera(ptr,camera);
+      const hits=raycaster.intersectObjects(clickMeshes,false);
+      if(hits.length){let o=hits[0].object;let which=o.userData.obj;
+        while(!which&&o.parent){o=o.parent;which=o.userData&&o.userData.obj;}
+        if(which)toggle(which);}
+    }
+    down=false;
+  }
+  canvas.addEventListener('mousedown',onDown);
+  window.addEventListener('mousemove',onMove);
+  window.addEventListener('mouseup',onUp);
+  canvas.addEventListener('touchstart',e=>{onDown(e);},{passive:true});
+  canvas.addEventListener('touchmove',e=>{onMove(e);},{passive:true});
+  canvas.addEventListener('touchend',onUp);
+
+  /* ---- resize ---- */
+  function resize(){
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(canvas.width!==w||canvas.height!==h){renderer.setSize(w,h,false);
+      camera.aspect=w/h;camera.updateProjectionMatrix();}
+  }
+  new ResizeObserver(resize).observe(canvas);
+
+  /* ---- loop ---- */
+  const clock=new THREE.Clock();
+  let started=false;
+  function loop(){
+    requestAnimationFrame(loop);
+    const dt=Math.min(clock.getDelta(),0.05);
+    if(!dragging&&!anyOpen()&&!reduceMotion) yaw+=0.0015;
+    stage.rotation.y=lerp(stage.rotation.y,yaw,0.12);
+    stage.rotation.x=lerp(stage.rotation.x,pitch,0.12);
+    container.update(dt); crate.update(dt);
+    resize();
+    renderer.render(scene,camera);
+  }
+  // start when scene scrolls near view (saves work)
+  const so=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting&&!started){started=true;resize();loop();}});},{threshold:0.05});
+  so.observe(wrap);
+})();
+</script>
+</body>
+</html>
+
